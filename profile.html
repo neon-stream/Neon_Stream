@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonStream | Profile</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="profile-page">
+
+    <header class="header">
+        <div class="top-row">
+            <div class="logo-container" onclick="window.location.reload()">
+                <div class="logo-hex">
+                    <span class="logo-text">NEON<i class="ph-fill ph-play-circle"></i></span>
+                    <span class="logo-sub">STREAM</span>
+                </div>
+            </div>
+        </header>
+    <div id="authPage" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="brand-logo">NEONSTREAM</div>
+                <h2 id="modalTitle">Welcome Back</h2>
+                <p id="modalSub">Log in to sync your history</p>
+            </div>
+
+            <form id="authForm">
+                <div class="input-wrapper">
+                    <i class="ph ph-envelope-simple"></i>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-wrapper">
+                    <i class="ph ph-lock-key"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-submit-btn" id="submitBtn">Continue</button>
+            </form>
+
+            <div class="auth-footer">
+                <p id="toggleText">Don't have an account?</p>
+                <span onclick="toggleSignup()" id="toggleBtn">Create Account</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainProfileUI" style="display: none;">
+        <div class="profile-header">
+            <div class="user-row">
+                <div class="user-avatar-main" id="userInitial">U</div>
+                <div class="user-text">
+                    <h1 id="userNameDisplay">Username</h1>
+                    <span id="roleBadge" class="role-badge">USER</span>
+                </div>
+                <i class="ph ph-sign-out settings-icon" onclick="logout()" style="cursor: pointer;"></i>
+            </div>
+
+            <div class="vip-banner">
+                <div class="vip-info">
+                    <h3>Get VIP</h3>
+                    <p>Low-price trial</p>
+                </div>
+                <button class="try-btn">Try it</button>
+            </div>
+
+            <div id="adminAccess" style="display: none; margin-bottom: 25px;">
+                <button class="admin-entry-btn" onclick="location.href='admin.html'">
+                    <i class="ph ph-shield-star"></i> ENTER ADMIN PANEL
+                </button>
+            </div>
+        </div>
+
+        <div class="history-container">
+            <div class="history-header">
+                <h2>History</h2>
+                <i class="ph ph-list-numbers"></i>
+            </div>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+   <nav class="footer-nav">
+    <a href="index.html" class="nav-item">
+        <i class="ph ph-compass"></i><span>Discover</span>
+    </a>
+
+    <div class="nav-item" id="myListBtn" onclick="goToMyList()">
+        <i class="ph ph-list-bullets"></i><span>My List</span>
+    </div>
+
+    <a href="profile.html" class="nav-item active" style="text-decoration: none;">
+        <i class="ph ph-user"></i><span>Profile</span>
+    </a>
+</nav>
+
+    <script src="profile-logic.js"></script>
+</body>
+</html>

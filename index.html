@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonStream - Ultimate Drama Player</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="top-row">
+            <div class="logo-container" onclick="window.location.reload()">
+                <div class="logo-hex">
+                    <span class="logo-text">NEON<i class="ph-fill ph-play-circle"></i></span>
+                    <span class="logo-sub">STREAM</span>
+                </div>
+            </div>
+
+            <div class="search-container" id="searchBox">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search dramas..." id="searchInput">
+            </div>
+        </div>
+
+        <div class="nav-slider" id="categorySlider">
+            <button class="filter-btn active" onclick="filterCat('Popular', this)">Popular</button>
+            <button class="filter-btn" onclick="filterCat('Warlord', this)">Warlord</button>
+            <button class="filter-btn" onclick="filterCat('CEO', this)">CEO</button>
+            <button class="filter-btn" onclick="filterCat('System', this)">System</button>
+            <button class="filter-btn" onclick="filterCat('Romance', this)">Romance</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 id="gridTitle" style="margin-bottom: 15px; font-size: 1.2rem; display: none; color: #fbbf24;">My Favorites</h2>
+        
+        <main class="movie-grid" id="movieGrid"></main>
+    </div>
+
+    <div id="videoOverlay">
+        <div class="player-wrapper">
+            <i class="ph ph-x close-player" onclick="closePlayer()"></i>
+            <div class="player-box">
+                <iframe id="mainIframe" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+            <h2 id="vTitle">Video Title</h2>
+            
+            <div class="interaction-bar">
+                <div class="action-item" id="heartBtn" onclick="handleLike()">
+                    <i class="ph ph-heart" id="heartIcon"></i>
+                    <span id="favText">Favorite</span>
+                </div>
+                <div class="action-item" onclick="shareVideo()">
+                    <i class="ph ph-share-network"></i>
+                    <span id="shareCount">Share</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <nav class="footer-nav">
+        <div class="nav-item active" id="homeBtn" onclick="showAll()">
+            <i class="ph ph-compass"></i><span>Discover</span>
+        </div>
+        <div class="nav-item" id="myListBtn" onclick="showFavorites()">
+            <i class="ph ph-list-bullets"></i><span>My List</span>
+        </div>
+        <a href="profile.html" class="nav-item" style="text-decoration: none; color: inherit;">
+            <i class="ph ph-user"></i><span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="index.js"></script>
+
+    <script>
+        // Checks if the user was sent here from the Profile page "My List" link
+        window.addEventListener('load', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('view') === 'mylist' || params.get('view') === 'favorites') {
+                if (typeof showFavorites === "function") {
+                    showFavorites();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

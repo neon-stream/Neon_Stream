@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonStream | Admin Panel</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --accent: #8b5cf6;
+            --danger: #ef4444;
+            --text: #f8fafc;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .admin-container { max-width: 1000px; margin: 0 auto; }
+        
+        /* Form Styling */
+        .form-section { background: var(--card); padding: 20px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #334155; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        input, select { background: #0f172a; border: 1px solid #334155; color: white; padding: 12px; border-radius: 8px; outline: none; }
+        .btn-add { background: var(--accent); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        /* Table Styling */
+        .table-container { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #1a2236; font-size: 0.8rem; text-transform: uppercase; color: #94a3b8; }
+        .thumb-preview { width: 50px; height: 30px; border-radius: 4px; object-fit: cover; }
+        .btn-delete { color: var(--danger); background: none; border: 1px solid var(--danger); padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+        .btn-delete:hover { background: var(--danger); color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1>Content Manager</h1>
+            <a href="index.html" style="color: var(--accent); text-decoration: none;">← View Site</a>
+        </header>
+
+        <div class="form-section">
+            <h3>Insert New Drama</h3>
+            <form id="adminForm" class="form-grid">
+                <input type="text" id="title" placeholder="Drama Title" required>
+                <select id="category">
+                    <option value="CEO">CEO</option>
+                    <option value="Warlord">Warlord</option>
+                    <option value="System">System</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Popular">Popular</option>
+                </select>
+                <input type="text" id="dmID" placeholder="Dailymotion ID (e.g. x9uhv34)" required>
+                <input type="text" id="views" placeholder="Views (e.g. 1.2M)">
+                <button type="submit" class="btn-add">Add Drama</button>
+            </form>
+        </div>
+
+
+
+
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Preview</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>ID</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+    (function() {
+        const user = JSON.parse(localStorage.getItem('activeUser'));
+        if (!user || user.role !== 'admin') {
+            window.location.replace('profile.html');
+        }
+    })();
+</script>
+</body>
+</html>
